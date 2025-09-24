@@ -20,16 +20,11 @@ void sorting(const char* activity[],int start[],int finish[])
                 
                 temp2 = activity[j];
                 activity[j] = activity[j+1];
-                activity[j+1] = temp2;
-                
-                
-                
+                activity[j+1] = temp2;       
             }
         }
     }
 }
-
-
 
 void display(const char* activity[],int start[],int finish[]){
 	int i;
@@ -39,6 +34,32 @@ void display(const char* activity[],int start[],int finish[]){
 	}
 	printf("\n");
 }
+
+void asp(const char* A[], int Start[], int Finish[]){
+    int n=8;
+    const char* Selected_activity[8] ;
+    int k=0;
+    
+    Selected_activity[k] = A[0];
+    int last_seleted = 0;
+    
+    for(int i=1; i<n; i++){
+        if(Finish[last_seleted] <= Start[i]){
+            k++;
+            
+            Selected_activity[k] = A[i];
+            last_seleted = i;
+        }
+    }
+    
+    printf("Selected Activity:\n");
+    for(int i=0; i<=k; i++){
+    	printf("%s\n",Selected_activity[i]);
+    
+    }  
+    
+}
+
 int main(){
 	const char* activity[]={"a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"};	
     int start[]={1,0,1,4,2,5,3,4};
@@ -49,7 +70,8 @@ int main(){
 	sorting(activity,start,finish);
 	printf("after sorting:\n");
 	display(activity,start,finish);
-	
+	asp(activity,start,finish);
 	
 	return 0;
 }
+
